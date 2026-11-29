@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Bureaucracy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="board"></canvas>
+
+    <nav class="topbar">
+        <button id="btnSave">Save Image</button>
+        <button id="btnFind">Find Path</button>
+        <button id="btnStep">Step BFS</button>
+        <button id="btnConnect" disabled>Connect</button>
+        <button id="btnToggle" disabled>Toggle Closed</button>
+        <button id="btnDelete" disabled>Delete</button>
+        <button id="btnClear">Clear</button>
+    </nav>
+
+    <div id="message" class="message" hidden></div>
+    <div id="info" class="info" hidden></div>
+
+    <form id="nodeForm" class="popup" hidden>
+        <input id="nodeName" placeholder="Desk name" autocomplete="off">
+        <select id="nodeRole">
+            <option value="standard">Standard Desk</option>
+            <option value="key">Stamp &amp; Letter Counter [KEY]</option>
+            <option value="locked">Final Approval Vault [LOCKED]</option>
+            <option value="counter">Public Service Counter [COUNTER]</option>
+        </select>
+        <button type="submit">Create</button>
+    </form>
+
+    <form id="edgeForm" class="popup" hidden>
+        <input id="edgeWeight" type="number" min="1" step="any" placeholder="Waiting days (e.g. 14)">
+        <button type="submit">Connect</button>
+    </form>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkers 2D - HTML5 Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+
+        <header class="hud">
+            <div class="player-count">
+                <span class="dot dot-white" aria-hidden="true"></span>
+                Putih: <strong id="whiteCount">12</strong>
+            </div>
+            <div id="turnIndicator" class="turn" aria-live="polite">Giliran: Putih</div>
+            <div class="player-count">
+                <span class="dot dot-black" aria-hidden="true"></span>
+                Hitam: <strong id="blackCount">12</strong>
+            </div>
+        </header>
+        <canvas id="board" width="640" height="640" role="img" aria-label="Papan permainan checkers 8 x 8"></canvas>
+
+        <button type="button" id="resetButton" class="btn">Reset Game</button>
+
+        <div id="winnerModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="winnerTitle" hidden>
+            <div class="dialog">
+                <h2 id="winnerTitle">Putih Menang!</h2>
+                <p id="winnerReason">Bidak lawan habis.</p>
+                <button type="button" id="playAgainButton" class="btn">Main Lagi</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

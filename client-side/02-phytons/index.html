@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phytons</title>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="app">
+
+        <section id="instructionScreen" class="screen" aria-labelledby="instructionTitle">
+            <img src="images/icon.svg" alt="Phytons game icon" class="game-icon" width="96" height="96">
+            <h1 id="instructionTitle" class="game-title">PHYTONS</h1>
+
+            <div class="instruction-box">
+                <h2>How to Play</h2>
+                <ol>
+                    <li>Move the phyton with the arrow keys or W, A, S, D.</li>
+                    <li>Eat the pellets to grow longer. Your score is the phyton's length.</li>
+                    <li>Going through an edge brings you out on the opposite side.</li>
+                    <li>Do not hit your own body, or the game is over.</li>
+                    <li>Press Space or the Rewind button to go back up to 5 seconds.</li>
+                </ol>
+            </div>
+
+            <form id="startForm" class="start-form">
+                <label for="playerName">Your Name</label>
+                <input type="text" id="playerName" name="playerName" maxlength="20" autocomplete="off" required>
+                <button type="submit" id="playButton" class="btn btn-primary" disabled>Play</button>
+            </form>
+        </section>
+
+        <!-- Layar 2: papan game -->
+        <section id="gameScreen" class="screen" aria-labelledby="gameTitle" hidden>
+            <header class="game-header">
+                <div class="stat">
+                    <span class="stat-label">Score</span>
+                    <span id="scoreValue" class="stat-value" aria-live="polite">6</span>
+                </div>
+                <h1 id="gameTitle" class="game-title">PHYTONS</h1>
+                <div class="stat stat-right">
+                    <span class="stat-label">Time</span>
+                    <span id="timeValue" class="stat-value">0:00:00</span>
+                </div>
+            </header>
+
+            <canvas id="gameCanvas" width="960" height="600" role="img" aria-label="Phytons game board"></canvas>
+
+            <div class="controls">
+                <div id="rewindPanel" class="rewind-panel" hidden>
+                    <label for="rewindSlider" class="visually-hidden">Rewind seconds</label>
+                    <input type="range" id="rewindSlider" min="0" max="5" step="1" value="5">
+                </div>
+                <div class="buttons">
+                    <button type="button" id="cancelRewindButton" class="btn btn-secondary" hidden>Cancel Rewind</button>
+                    <button type="button" id="rewindButton" class="btn btn-primary">Rewind</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popup game over -->
+        <div id="gameOverDialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle" hidden>
+            <div class="dialog">
+                <h2 id="gameOverTitle">Game Over</h2>
+                <p>Player: <strong id="finalName"></strong></p>
+                <p>Score: <strong id="finalScore">0</strong></p>
+                <p>Highscore: <strong id="highScore">0</strong></p>
+                <button type="button" id="playAgainButton" class="btn btn-primary">Play Again</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

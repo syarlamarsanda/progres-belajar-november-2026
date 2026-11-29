@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Topology & Packet Routing Visualizer</title>
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="board"></canvas>
+
+    <nav class="topbar">
+        <button id="btnSave">Save Image</button>
+        <button id="btnFind">Find Path</button>
+        <button id="btnStep">Step BFS</button>
+        <button id="btnAnycast">Anycast Server</button>
+        <button id="btnConnect" disabled>Connect</button>
+        <button id="btnToggle" disabled>Toggle Offline</button>
+        <button id="btnDelete" disabled>Delete</button>
+        <button id="btnClear">Clear</button>
+        <button id="btnDemo">Load Demo</button>
+    </nav>
+
+    <div id="message" class="message" hidden></div>
+    <div id="info" class="info" hidden></div>
+    <div id="reach" class="reach"></div>
+
+    <form id="nodeForm" class="popup" hidden>
+        <input id="nodeName" placeholder="Hostname (e.g. Router-A)" autocomplete="off">
+        <select id="nodeRole">
+            <option value="standard">Standard</option>
+            <option value="key">Auth Gateway [KEY]</option>
+            <option value="locked">Restricted Core [LOCKED]</option>
+            <option value="server">Server [SERVER]</option>
+        </select>
+        <button type="submit">Create</button>
+    </form>
+
+    <form id="edgeForm" class="popup" hidden>
+        <input id="edgeWeight" type="number" min="1" step="any" placeholder="Bandwidth / latency (e.g. 10)">
+        <button type="submit">Connect</button>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>
